@@ -86,6 +86,7 @@ h2 { margin: 8px 0 12px; font-size: clamp(32px, 4.4vw, 48px); line-height: 1.05;
 .step.done .num span { display: none; } .step .num svg { display: none; } .step.done .num svg { display: block; }
 .step h4 { margin: 8px 0 4px; font-size: 17px; }
 .step p { margin: 0; color: var(--text-2); font-size: 14.5px; }
+  .step ul { margin: 6px 0 0; padding-left: 18px; } .step li { margin: 3px 0; }
 .step code { padding: 2px 7px; border-radius: 6px; background: rgba(255,255,255,.1); font-size: 13px; }
 .progress { height: 6px; border-radius: 6px; background: rgba(255,255,255,.1); overflow: hidden; margin-bottom: 18px; }
 .progress i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); transform-origin: left; transform: scaleX(0); transition: transform .5s var(--ease); }
@@ -161,13 +162,14 @@ footer { padding: 40px 0 60px; color: var(--text-3); font-size: 13px; text-align
       <p class="sub">Mawj isn’t on the App Store. You install the IPA yourself with a free sideloading app on your Mac or PC. Tap each step as you finish it.</p></div>
     <div class="install">
       <div class="methods" id="methods">
-        <button class="method on" data-m="sideloadly"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><span><b>Sideloadly</b><small>Mac or Windows · easiest</small></span></button>
+        <button class="method on" data-m="mac"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><span><b>Sideloadly on Mac</b><small>Easiest · about 3 minutes</small></span></button>
+        <button class="method" data-m="win"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M3 10h18M10 4v13"/></svg></span><span><b>Sideloadly on Windows</b><small>Needs iTunes + iCloud</small></span></button>
         <button class="method" data-m="altstore"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><span><b>AltStore</b><small>Refreshes by itself over Wi-Fi</small></span></button>
       </div>
       <div>
         <div class="progress"><i id="bar"></i></div>
         <div class="steps" id="steps"></div>
-        <div class="note">With a free Apple ID, sideloaded apps must be refreshed every <b>7 days</b>. Sideloadly and AltStore can do it for you. Your library and downloads stay when you refresh or reinstall.</div>
+        <div class="note"><b>Every 7 days:</b> with a free Apple ID, sideloaded apps expire after 7 days. Before that, plug in and press <b>Start</b> again in Sideloadly with the same IPA (or let AltStore refresh it). <b>Updating</b> works the same way: install the new IPA over the old one. Your likes, playlists and downloads stay.</div></div>
       </div>
     </div>
   </section>
@@ -182,6 +184,11 @@ footer { padding: 40px 0 60px; color: var(--text-3); font-size: 13px; text-align
         <ol><li>Go to developer.spotify.com → Dashboard → <b>Create app</b> (free).</li><li>Add the Redirect URI <code>mawj://spotify-callback</code> and tick <b>Web API</b>.</li><li>Copy the app’s <b>Client ID</b> into Mawj → You → Spotify Client ID.</li><li>Tap <b>Connect Spotify</b> and choose what to import. Mawj finds every song on YouTube Music and makes a Mawj playlist.</li></ol></div></details>
       <details><summary>Can I play my own music files?</summary><div class="ans">Yes. Library → On this iPhone → Import, or copy files into the Files app → On My iPhone → Mawj → Music. MP3, M4A/AAC, ALAC, FLAC and WAV all play, with their own covers and tags.</div></details>
       <details><summary>What about lossless, the equalizer and Discord?</summary><div class="ans">Mawj streams YouTube Music’s best AAC quality (Stats for nerds, the ⓘ in the player, shows exactly what’s playing). iPhone doesn’t let apps use the system equalizer or USB exclusive mode, and Discord only shows what you’re playing from a computer, so those BitChord features aren’t in the iPhone version.</div></details>
+      <details><summary>Sideloadly shows an error</summary><div class="ans"><ul style="margin:0;padding-left:18px">
+        <li><b>“Your maximum App ID limit has been reached”</b>: a free Apple ID can sign 3 apps at once, and 10 new apps per week. Delete another sideloaded app, wait a few days, or use a second Apple ID.</li>
+        <li><b>Your iPhone isn’t listed</b>: unlock it, re-plug the cable and tap Trust. Try another cable or port. On Windows, reinstall iTunes from apple.com.</li>
+        <li><b>Password or login errors</b>: check the Apple ID at appleid.apple.com. Turn two-factor authentication on, then try again.</li>
+        <li><b>“Untrusted Developer” when opening Mawj</b>: do the Trust step (Settings → General → VPN &amp; Device Management).</li></ul></div></details>
       <details><summary>The app stopped opening</summary><div class="ans">It probably needs its 7-day refresh. Open Sideloadly or AltStore and refresh or reinstall the same IPA. Nothing you saved is lost.</div></details>
     </div>
   </section>
@@ -228,26 +235,40 @@ function next() { show(order[(order.indexOf(current) + 1) % order.length]); }
 $$('#tabs button').forEach((b) => b.addEventListener('click', () => show(b.dataset.k, true)));
 timer = setInterval(next, 5000);
 
+const DL = '<a href="Mawj-iOS.ipa" download style="color:#fdba74;text-decoration:underline">Mawj-iOS.ipa</a>';
+const COMMON_IPHONE = [
+  ['Trust yourself as the developer', 'The first time, the Mawj icon won’t open yet. On the iPhone:<ul><li>Settings → General → <b>VPN &amp; Device Management</b></li><li>Under “Developer App”, tap your Apple ID email → <b>Trust “…”</b> → Trust</li></ul>'],
+  ['Turn on Developer Mode (iOS 16 and later)', '<ul><li>Settings → Privacy &amp; Security → scroll to the bottom → <b>Developer Mode</b> → turn it on</li><li>Tap <b>Restart</b>. After the restart, unlock and tap <b>Turn On</b> and enter your passcode</li><li>Don’t see Developer Mode? It only appears after the first install attempt. Install first, then look again</li></ul>'],
+  ['Open Mawj 🌊', 'Tap the Mawj icon. Search for a song and play it. Tap the player for lyrics, or the spinning disc for Orbit. Optional: You → <b>Sign in</b> to bring your YouTube Music library.']
+];
 const STEPS = {
-  sideloadly: [
-    ['Download the IPA', 'Tap <b>Download</b> above on your Mac or PC to get <code>Mawj-iOS.ipa</code>.'],
-    ['Install Sideloadly', 'Get it free from <b>sideloadly.io</b>. On Windows, also install iTunes and iCloud from Apple’s website (not the Microsoft Store).'],
-    ['Plug in your iPhone', 'Connect it with a cable, unlock it and tap <b>Trust</b> if it asks.'],
-    ['Drop the IPA into Sideloadly', 'Drag <code>Mawj-iOS.ipa</code> into the window, type your Apple ID and press <b>Start</b>.'],
-    ['Trust the app on your iPhone', 'Settings → General → <b>VPN &amp; Device Management</b> → your Apple ID → Trust.'],
-    ['Turn on Developer Mode (iOS 16+)', 'Settings → Privacy &amp; Security → <b>Developer Mode</b> → on, then restart when asked.'],
-    ['Open Mawj', 'Play something and swipe up on the player for lyrics. Enjoy the waves 🌊']
+  mac: [
+    ['Download the app file', `On your Mac, download ${DL} (it goes to your Downloads folder).`],
+    ['Install Sideloadly', '<ul><li>Go to <b>sideloadly.io</b> → download the <b>macOS</b> version</li><li>Open the .dmg and drag Sideloadly into Applications</li><li>Open it. If macOS says it can’t be opened: System Settings → Privacy &amp; Security → <b>Open Anyway</b></li></ul>'],
+    ['Connect your iPhone', '<ul><li>Plug the iPhone into the Mac with a cable and <b>unlock</b> it</li><li>On the iPhone tap <b>Trust This Computer</b> and enter your passcode</li><li>Your iPhone’s name appears at the top of Sideloadly (under “iDevice”)</li></ul>'],
+    ['Add Mawj and your Apple ID', '<ul><li>Drag <code>Mawj-iOS.ipa</code> onto the big IPA icon in Sideloadly</li><li>Type your <b>Apple ID email</b> in the “Apple Account” box (a free Apple ID is fine; a second Apple ID works too)</li><li>Press <b>Start</b></li></ul>'],
+    ['Sign in when asked', '<ul><li>Enter your Apple ID <b>password</b> when Sideloadly asks. It’s sent only to Apple, to sign the app</li><li>If you get a 6-digit code on your devices, type it in</li><li>Wait for <b>“Done.”</b> at the bottom (about a minute). Mawj is now on your Home Screen</li></ul>'],
+    ...COMMON_IPHONE
+  ],
+  win: [
+    ['Download the app file', `On your PC, download ${DL}.`],
+    ['Install iTunes and iCloud from Apple', '<ul><li>Uninstall the Microsoft Store versions if you have them</li><li>Download <b>iTunes</b> and <b>iCloud</b> for Windows from <b>apple.com</b> (the “Looking for other versions?” links) and install both</li><li>Restart the PC</li></ul>'],
+    ['Install Sideloadly', 'Go to <b>sideloadly.io</b> → download the <b>Windows</b> version → install and open it.'],
+    ['Connect your iPhone', '<ul><li>Plug in the iPhone, unlock it, tap <b>Trust This Computer</b></li><li>Its name appears at the top of Sideloadly</li></ul>'],
+    ['Add Mawj and your Apple ID', '<ul><li>Drag <code>Mawj-iOS.ipa</code> onto the IPA icon</li><li>Type your Apple ID email → <b>Start</b> → enter the password and the 6-digit code if asked</li><li>Wait for <b>“Done.”</b></li></ul>'],
+    ...COMMON_IPHONE
   ],
   altstore: [
-    ['Install AltServer', 'Download AltServer for Mac or Windows from <b>altstore.io</b> and run it.'],
-    ['Install AltStore on your iPhone', 'With your iPhone plugged in, click the AltServer icon → <b>Install AltStore</b> and pick your phone.'],
-    ['Trust AltStore', 'Settings → General → <b>VPN &amp; Device Management</b> → your Apple ID → Trust. Turn on Developer Mode if asked.'],
-    ['Download the IPA on your iPhone', 'Open this page on your iPhone in Safari and tap <b>Download</b>. The file goes to Files → Downloads.'],
-    ['Open it in AltStore', 'AltStore → My Apps → <b>+</b> → choose <code>Mawj-iOS.ipa</code>.'],
-    ['Keep it refreshed', 'Leave AltServer running on your computer. AltStore refreshes Mawj by itself over the same Wi-Fi.']
+    ['Install AltServer on your computer', '<ul><li>Go to <b>altstore.io</b> → download AltServer for Mac or Windows (on Windows, install iTunes + iCloud from apple.com first)</li><li>Open it. It lives in the menu bar (Mac) or the system tray (Windows)</li></ul>'],
+    ['Put AltStore on your iPhone', '<ul><li>Plug in the iPhone, unlock it and tap Trust</li><li>Click the AltServer icon → <b>Install AltStore</b> → choose your iPhone → sign in with your Apple ID</li><li>On a Mac it may ask to install a Mail plug-in: follow its steps, then try again</li></ul>'],
+    COMMON_IPHONE[0], COMMON_IPHONE[1],
+    ['Download Mawj on the iPhone', `Open this page in <b>Safari on the iPhone</b> and tap ${DL}. Tap <b>Download</b>. It goes to Files → Downloads.`],
+    ['Install it with AltStore', '<ul><li>Open AltStore → <b>My Apps</b> → <b>+</b> (top left)</li><li>Pick <code>Mawj-iOS.ipa</code> from Downloads and wait for it to finish</li></ul>'],
+    ['Let it refresh itself', 'Keep AltServer running on your computer. When the iPhone is on the same Wi-Fi, AltStore renews Mawj in the background before the 7 days run out.'],
+    COMMON_IPHONE[2]
   ]
 };
-let method = 'sideloadly';
+let method = 'mac';
 const done = new Set();
 function renderSteps() {
   const list = STEPS[method];
