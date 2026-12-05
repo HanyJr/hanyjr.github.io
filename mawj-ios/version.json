@@ -1,10 +1,10 @@
 {
-  "version": "1.1.18",
-  "build": 18,
-  "date": "2026-12-05T02:13:22Z",
-  "notes": "• Fix: “network connection lost” errors. YouTube changed how its audio links work in late November; Mawj now uses the updated, stable method that follows YouTube’s new rules\n• Fix: songs no longer show double their length with silence at the end\n• Swipe from the left edge of the screen to go back\n• Add a song to several playlists at once, select many songs, search your library, radio from a playlist, “Not for me”, look-back playlists and pins",
-  "size": 1254716,
-  "file": "Mawj-1.1.18.ipa",
-  "url": "https://hanyjr.github.io/mawj-ios/Mawj-1.1.18.ipa",
+  "version": "1.1.19",
+  "build": 19,
+  "date": "2026-12-05T02:18:52Z",
+  "notes": "• Fix attempt for “network connection lost”: Mawj gets the audio link straight from YouTube and waits for YouTube’s new ad-time rule before playing, with YouTubeKit as a backup\n• Playback log now shows which server failed and YouTube’s error code\n• Songs no longer show double their length; swipe from the left edge to go back; plus the 7 new library features",
+  "size": 1272805,
+  "file": "Mawj-1.1.19.ipa",
+  "url": "https://hanyjr.github.io/mawj-ios/Mawj-1.1.19.ipa",
   "page": "https://hanyjr.github.io/mawj-ios/"
 }
