@@ -1,9 +1,10 @@
 {
-  "version": "1.1.10",
-  "build": 10,
-  "date": "2026-12-05T00:51:35Z",
-  "notes": "• Songs start much faster: Mawj finds the audio link the moment your finger touches a song\n• Import your Anghami Likes and playlists (Library → From Anghami)\n• Automatic updates: Mawj tells you when a new version is ready, and AltStore/SideStore can update it for you\n• Stats for nerds now shows how the song was found and how long it took",
-  "size": 1215786,
-  "url": "https://hanyjr.github.io/mawj-ios/Mawj-iOS.ipa?v=10",
+  "version": "1.1.13",
+  "build": 13,
+  "date": "2026-12-05T01:44:43Z",
+  "notes": "• Smart queue: Mawj learns from what you skip and what you keep, then plays more of what you keep and less of what you skip (You → Smart queue → Your taste)\n• Drag the full-screen player down: it follows your finger, stays where you hold it, and closes or springs back when you let go\n• Songs that failed with “network connection lost” now retry by themselves\n• You → Playback log shows what happened with the last songs\n• Downloads carry the version in their name (for example Mawj-1.1.13.ipa)",
+  "size": 1241855,
+  "file": "Mawj-1.1.13.ipa",
+  "url": "https://hanyjr.github.io/mawj-ios/Mawj-1.1.13.ipa",
   "page": "https://hanyjr.github.io/mawj-ios/"
 }

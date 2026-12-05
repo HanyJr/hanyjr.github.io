@@ -190,7 +190,7 @@ footer { padding: 40px 0 60px; color: var(--text-3); font-size: 13px; text-align
       <div class="card reveal" style="--a:#6366f1;--b:#a855f7"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
         <h3>Sideloadly on Mac</h3><p>Paste this in <b>Terminal</b> once. Your Mac then downloads every new Mawj to the <b>Mawj</b> folder in your home folder, and Sideloadly’s auto-refresh installs it:</p>
         <div class="copy"><code id="mac">curl -fsSL https://hanyjr.github.io/mawj-ios/mac-updater.sh | bash</code><button class="btn ghost small" data-copy="mac">Copy</button></div>
-        <p style="margin-top:8px">Then drag <code>Mawj/Mawj-iOS.ipa</code> from your home folder into Sideloadly once, with the round refresh button <b>blue</b>, and press Start.</p></div>
+        <p style="margin-top:8px">Then drag <code>Mawj-iOS.ipa</code> from the <b>Mawj</b> folder in your home folder (it always holds the newest version under that one fixed name, which Sideloadly needs) into Sideloadly once, with the round refresh button <b>blue</b>, and press Start.</p></div>
     </div>
   </section>
 
@@ -257,7 +257,9 @@ function next() { show(order[(order.indexOf(current) + 1) % order.length]); }
 $$('#tabs button').forEach((b) => b.addEventListener('click', () => show(b.dataset.k, true)));
 timer = setInterval(next, 5000);
 
-const DL = '<a href="Mawj-iOS.ipa" download style="color:#fdba74;text-decoration:underline">Mawj-iOS.ipa</a>';
+let IPA = 'Mawj-iOS.ipa';
+let VERSION = null;
+const DL = '<a class="ipa-link" href="Mawj-iOS.ipa" download style="color:#fdba74;text-decoration:underline">Mawj-iOS.ipa</a>';
 const COMMON_IPHONE = [
   ['Trust yourself as the developer', 'The first time, the Mawj icon won’t open yet. On the iPhone:<ul><li>Settings → General → <b>VPN &amp; Device Management</b></li><li>Under “Developer App”, tap your Apple ID email → <b>Trust “…”</b> → Trust</li></ul>'],
   ['Turn on Developer Mode (iOS 16 and later)', '<ul><li>Settings → Privacy &amp; Security → scroll to the bottom → <b>Developer Mode</b> → turn it on</li><li>Tap <b>Restart</b>. After the restart, unlock and tap <b>Turn On</b> and enter your passcode</li><li>Don’t see Developer Mode? It only appears after the first install attempt. Install first, then look again</li></ul>'],
@@ -301,6 +303,7 @@ function renderSteps() {
     done.has(key) ? done.delete(key) : done.add(key);
     renderSteps();
   }));
+  if (VERSION) applyVersion(VERSION);
   const n = list.filter((_, i) => done.has(method + i)).length;
   $('#bar').style.transform = `scaleX(${n / list.length})`;
 }
@@ -312,15 +315,20 @@ $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(text); b.textContent = 'Copied ✓'; } catch { const r = document.createRange(); r.selectNodeContents(document.getElementById(b.dataset.copy)); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = 'Selected'; }
   setTimeout(() => { b.textContent = 'Copy'; }, 1800);
 }));
-fetch('version.json?t=' + Date.now()).then((r) => r.json()).then((v) => { const m = $('.meta b'); if (m && v.version) m.textContent = `Mawj ${v.version}`; }).catch(() => {});
+function applyVersion(v) {
+  if (!v || !v.file) return;
+  IPA = v.file;
+  $$('a.dl, a.ipa-link').forEach((a) => { a.href = v.file; if (a.classList.contains('ipa-link')) a.textContent = v.file; });
+  $$('#steps code').forEach((c) => { if (c.textContent === 'Mawj-iOS.ipa') c.textContent = v.file; });
+  const m = $('.meta b'); if (m) m.textContent = v.file;
+  const big = $('.cta a.dl'); if (big) big.lastChild.textContent = `Download Mawj ${v.version}`;
+  if (v.size) $('#size').textContent = (v.size / 1e6).toFixed(1) + ' MB · iOS 15 or later';
+}
+fetch('version.json?t=' + Date.now()).then((r) => r.json()).then((v) => { VERSION = v; applyVersion(v); }).catch(() => {});
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
 $$('.reveal').forEach((el) => io.observe(el));
 
-// Show the real file size when the IPA is published next to this page.
-fetch('Mawj-iOS.ipa', { method: 'HEAD' }).then((r) => {
-  const n = +r.headers.get('content-length');
-  if (r.ok && n) $('#size').textContent = (n / 1e6).toFixed(1) + ' MB · iOS 15 or later';
-}).catch(() => {});
+
 </script>
 </body>
 </html>

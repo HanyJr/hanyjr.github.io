@@ -7,13 +7,19 @@ mkdir -p "$DIR"
 cat > "$DIR/update.sh" <<'EOS'
 #!/bin/bash
 DIR="$HOME/Mawj"; SITE="https://hanyjr.github.io/mawj-ios"
-NEW=$(curl -fsSL "$SITE/version.json?t=$(date +%s)" | grep -o '"build": *[0-9]*' | grep -o '[0-9]*$') || exit 0
+JSON=$(curl -fsSL "$SITE/version.json?t=$(date +%s)") || exit 0
+NEW=$(echo "$JSON" | grep -o '"build": *[0-9]*' | grep -o '[0-9]*$')
+FILE=$(echo "$JSON" | grep -o '"file": *"[^"]*"' | sed 's/.*"file": *"//; s/"$//')
+[ -z "$FILE" ] && FILE="Mawj-iOS.ipa"
 OLD=$(cat "$DIR/.build" 2>/dev/null || echo 0)
 if [ -n "$NEW" ] && [ "$NEW" -gt "$OLD" ]; then
-  if curl -fsSL -o "$DIR/.Mawj-new.ipa" "$SITE/Mawj-iOS.ipa?v=$NEW"; then
+  if curl -fsSL -o "$DIR/.Mawj-new.ipa" "$SITE/$FILE"; then
+    rm -f "$DIR"/Mawj-[0-9]*.ipa
+    cp -f "$DIR/.Mawj-new.ipa" "$DIR/$FILE"
+    # Sideloadly refreshes from one fixed file, so this copy keeps the same name every time.
     mv -f "$DIR/.Mawj-new.ipa" "$DIR/Mawj-iOS.ipa"
     echo "$NEW" > "$DIR/.build"
-    [ "$OLD" != "0" ] && osascript -e "display notification \"Build $NEW is downloaded. Sideloadly installs it at the next refresh, or press Start now.\" with title \"Mawj update\"" || true
+    [ "$OLD" != "0" ] && osascript -e "display notification \"$FILE is downloaded. Sideloadly installs it at the next refresh, or press Start now.\" with title \"Mawj update\"" || true
   fi
 fi
 EOS
