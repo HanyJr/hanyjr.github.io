@@ -90,6 +90,9 @@ h2 { margin: 8px 0 12px; font-size: clamp(32px, 4.4vw, 48px); line-height: 1.05;
 .step code { padding: 2px 7px; border-radius: 6px; background: rgba(255,255,255,.1); font-size: 13px; }
 .progress { height: 6px; border-radius: 6px; background: rgba(255,255,255,.1); overflow: hidden; margin-bottom: 18px; }
 .progress i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); transform-origin: left; transform: scaleX(0); transition: transform .5s var(--ease); }
+  .copy { display: flex; gap: 8px; align-items: center; margin-top: 10px; padding: 8px 8px 8px 12px; border-radius: 14px; background: rgba(0,0,0,.35); border: 1px solid var(--line); }
+.copy code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font-size: 12.5px; color: #fdba74; scrollbar-width: none; }
+.card code { font-size: 12.5px; }
 .note { margin-top: 14px; padding: 14px 18px; border-radius: 18px; background: rgba(249,115,22,.1); border: 1px solid rgba(249,115,22,.3); color: #ffd7ba; font-size: 14px; }
 /* faq */
 .faq { display: flex; flex-direction: column; gap: 10px; max-width: 820px; }
@@ -118,7 +121,7 @@ footer { padding: 40px 0 60px; color: var(--text-3); font-size: 13px; text-align
 
 <nav class="top"><div class="wrap bar">
   <a class="brand" href="#"><img src="img/icon.png" alt="">mawj <span lang="ar">موج</span></a>
-  <div class="links"><a href="#features">Features</a><a href="#install">Install</a><a href="#faq">Help</a></div>
+  <div class="links"><a href="#features">Features</a><a href="#install">Install</a><a href="#updates">Updates</a><a href="#faq">Help</a></div>
   <a class="btn primary small dl" href="Mawj-iOS.ipa" download>Download</a>
 </div></nav>
 
@@ -174,6 +177,23 @@ footer { padding: 40px 0 60px; color: var(--text-3); font-size: 13px; text-align
     </div>
   </section>
 
+  <section id="updates">
+    <div class="reveal"><div class="eyebrow">Stay up to date</div><h2>Updates, automatically.</h2>
+      <p class="sub">Every new version is published here. Pick the way that matches how you installed Mawj.</p></div>
+    <div class="grid">
+      <div class="card reveal" style="--a:#f97316;--b:#ec4899"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg></div>
+        <h3>In the app</h3><p>Mawj checks this page when you open it and tells you when a new version is ready, with what’s new. You → <b>Check for updates</b> anytime.</p></div>
+      <div class="card reveal" style="--a:#10b981;--b:#0ea5e9"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/></svg></div>
+        <h3>AltStore or SideStore</h3><p>Add the Mawj source once, and updates appear in the app’s <b>Updates</b> tab:</p>
+        <div class="copy"><code id="src">https://hanyjr.github.io/mawj-ios/altstore.json</code><button class="btn ghost small" data-copy="src">Copy</button></div>
+        <p style="margin-top:8px">AltStore → <b>Sources</b> → <b>+</b> → paste. Install Mawj from that source (not from Files) so it can update it.</p></div>
+      <div class="card reveal" style="--a:#6366f1;--b:#a855f7"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+        <h3>Sideloadly on Mac</h3><p>Paste this in <b>Terminal</b> once. Your Mac then downloads every new Mawj to the <b>Mawj</b> folder in your home folder, and Sideloadly’s auto-refresh installs it:</p>
+        <div class="copy"><code id="mac">curl -fsSL https://hanyjr.github.io/mawj-ios/mac-updater.sh | bash</code><button class="btn ghost small" data-copy="mac">Copy</button></div>
+        <p style="margin-top:8px">Then drag <code>Mawj/Mawj-iOS.ipa</code> from your home folder into Sideloadly once, with the round refresh button <b>blue</b>, and press Start.</p></div>
+    </div>
+  </section>
+
   <section id="faq">
     <div class="reveal"><div class="eyebrow">Help</div><h2>Good to know.</h2></div>
     <div class="faq">
@@ -182,6 +202,7 @@ footer { padding: 40px 0 60px; color: var(--text-3); font-size: 13px; text-align
         <ol><li>On a computer, open music.youtube.com while signed in.</li><li>Open the developer tools (F12) → Network, click any request to music.youtube.com and copy the whole <b>Cookie</b> request header.</li><li>In Mawj: You → <b>Paste a cookie instead</b>, paste it and tap Use cookie.</li></ol></div></details>
       <details><summary>How do I import my Spotify playlists?</summary><div class="ans">For a <b>public playlist</b>, go to You → Import a public playlist link and paste the link. No account is needed.<br><br>For your <b>Liked Songs and private playlists</b>:
         <ol><li>Go to developer.spotify.com → Dashboard → <b>Create app</b> (free).</li><li>Add the Redirect URI <code>mawj://spotify-callback</code> and tick <b>Web API</b>.</li><li>Copy the app’s <b>Client ID</b> into Mawj → You → Spotify Client ID.</li><li>Tap <b>Connect Spotify</b> and choose what to import. Mawj finds every song on YouTube Music and makes a Mawj playlist.</li></ol></div></details>
+      <details><summary>How do I bring over my Anghami Likes and playlists?</summary><div class="ans">Library → <b>From Anghami</b> (or You → Import from Anghami). Sign in on Anghami’s own page with your phone number, and the window closes by itself. Then pick <b>Likes</b> (added to your Mawj Liked songs) or any playlist, or Import everything. Mawj finds each song on YouTube Music. A few rare songs may not be there.</div></details>
       <details><summary>Can I play my own music files?</summary><div class="ans">Yes. Library → On this iPhone → Import, or copy files into the Files app → On My iPhone → Mawj → Music. MP3, M4A/AAC, ALAC, FLAC and WAV all play, with their own covers and tags.</div></details>
       <details><summary>What about lossless, the equalizer and Discord?</summary><div class="ans">Mawj streams YouTube Music’s best AAC quality (Stats for nerds, the ⓘ in the player, shows exactly what’s playing). iPhone doesn’t let apps use the system equalizer or USB exclusive mode, and Discord only shows what you’re playing from a computer, so those BitChord features aren’t in the iPhone version.</div></details>
       <details><summary>Sideloadly shows an error</summary><div class="ans"><ul style="margin:0;padding-left:18px">
@@ -199,6 +220,7 @@ footer { padding: 40px 0 60px; color: var(--text-3); font-size: 13px; text-align
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const icon = (d) => `<svg viewBox="0 0 24 24">${d}</svg>`;
 const FEATURES = [
+  ['Starts in a blink', 'Mawj looks the song up the moment your finger touches it, so most songs start almost instantly.', '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>', '#eab308', '#ef4444'],
   ['Search everything', 'Songs, albums, artists, playlists and videos, in English or Arabic, with suggestions as you type.', '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>', '#f97316', '#ec4899'],
   ['Aurora lyrics', 'Full-screen lyrics that light up in time with the song, word by word when available. Tap a line to jump to it.', '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/>', '#a855f7', '#ec4899'],
   ['Orbit queue', 'Your next songs circle the one playing like planets. Tap one to pull it into the centre.', '<circle cx="12" cy="12" r="3.5"/><ellipse cx="12" cy="12" rx="10" ry="4.5"/>', '#eab308', '#f97316'],
@@ -206,7 +228,7 @@ const FEATURES = [
   ['Offline downloads', 'Save songs, albums and playlists with their title, artist and cover inside the file.', '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>', '#10b981', '#0ea5e9'],
   ['Gapless + crossfade', 'Songs flow straight into each other, or blend over 1 to 12 seconds.', '<path d="M3 12c3-6 6-6 9 0s6 6 9 0"/>', '#ec4899', '#f97316'],
   ['Sleep timer & speed', 'Stop after a set time or at the end of the song, with a soft fade. Speed from 0.5× to 2× with natural pitch.', '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>', '#6366f1', '#a855f7'],
-  ['Your accounts', 'Sign in with Google for your YouTube Music library. Import Spotify playlists and Liked Songs.', '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', '#ef4444', '#f97316'],
+  ['Your accounts', 'Sign in with Google for your YouTube Music library. Import playlists and likes from Spotify and Anghami.', '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', '#ef4444', '#f97316'],
   ['Your own files', 'Play MP3, AAC, ALAC, FLAC and WAV files from the Files app, mixed into your queue.', '<rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/>', '#f59e0b', '#f97316'],
   ['Quality you choose', 'Separate settings for Wi-Fi and mobile data, plus Stats for nerds: codec, bitrate and sample rate.', '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', '#14b8a6', '#0ea5e9'],
   ['Lock screen & AirPlay', 'Controls on the lock screen and in Control Center. Keeps playing in the background, and works with AirPlay and Bluetooth.', '<path d="M5 17H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-1"/><path d="M12 15l5 6H7z"/>', '#8b5cf6', '#0ea5e9'],
@@ -285,6 +307,12 @@ function renderSteps() {
 $$('#methods .method').forEach((b) => b.addEventListener('click', () => { method = b.dataset.m; $$('#methods .method').forEach((x) => x.classList.toggle('on', x === b)); renderSteps(); }));
 renderSteps();
 
+$$('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+  const text = document.getElementById(b.dataset.copy).textContent;
+  try { await navigator.clipboard.writeText(text); b.textContent = 'Copied ✓'; } catch { const r = document.createRange(); r.selectNodeContents(document.getElementById(b.dataset.copy)); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = 'Selected'; }
+  setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+}));
+fetch('version.json?t=' + Date.now()).then((r) => r.json()).then((v) => { const m = $('.meta b'); if (m && v.version) m.textContent = `Mawj ${v.version}`; }).catch(() => {});
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
 $$('.reveal').forEach((el) => io.observe(el));
 

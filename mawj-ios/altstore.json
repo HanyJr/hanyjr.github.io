@@ -1,0 +1,48 @@
+{
+  "name": "Mawj",
+  "identifier": "io.github.hanyjr.mawj",
+  "sourceURL": "https://hanyjr.github.io/mawj-ios/altstore.json",
+  "iconURL": "https://hanyjr.github.io/mawj-ios/img/icon.png",
+  "website": "https://hanyjr.github.io/mawj-ios/",
+  "tintColor": "#f97316",
+  "subtitle": "Mawj for iPhone",
+  "apps": [
+    {
+      "name": "Mawj",
+      "bundleIdentifier": "com.hanyjr.mawjmusic",
+      "developerName": "HanyJr",
+      "subtitle": "Music in waves",
+      "localizedDescription": "YouTube Music in the Mawj glass design: synced lyrics, Orbit, downloads, crossfade, Spotify and Anghami import.",
+      "iconURL": "https://hanyjr.github.io/mawj-ios/img/icon.png",
+      "tintColor": "#f97316",
+      "category": "entertainment",
+      "version": "1.1.10",
+      "versionDate": "2026-12-05T00:51:35Z",
+      "versionDescription": "• Songs start much faster: Mawj finds the audio link the moment your finger touches a song\n• Import your Anghami Likes and playlists (Library → From Anghami)\n• Automatic updates: Mawj tells you when a new version is ready, and AltStore/SideStore can update it for you\n• Stats for nerds now shows how the song was found and how long it took",
+      "downloadURL": "https://hanyjr.github.io/mawj-ios/Mawj-iOS.ipa?v=10",
+      "size": 1215786,
+      "versions": [
+        {
+          "version": "1.1.10",
+          "buildVersion": "10",
+          "date": "2026-12-05T00:51:35Z",
+          "localizedDescription": "• Songs start much faster: Mawj finds the audio link the moment your finger touches a song\n• Import your Anghami Likes and playlists (Library → From Anghami)\n• Automatic updates: Mawj tells you when a new version is ready, and AltStore/SideStore can update it for you\n• Stats for nerds now shows how the song was found and how long it took",
+          "downloadURL": "https://hanyjr.github.io/mawj-ios/Mawj-iOS.ipa?v=10",
+          "size": 1215786,
+          "minOSVersion": "15.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "screenshotURLs": [
+        "https://hanyjr.github.io/mawj-ios/img/home.jpg",
+        "https://hanyjr.github.io/mawj-ios/img/lyrics.jpg",
+        "https://hanyjr.github.io/mawj-ios/img/orbit.jpg",
+        "https://hanyjr.github.io/mawj-ios/img/album.jpg"
+      ]
+    }
+  ],
+  "news": []
+}
